@@ -1,22 +1,16 @@
-export {
-  cloturerProcedureRegistre,
-  emettreControleCncmp,
-  enregistrerNifEntite,
-  ouvrirProcedureRegistre,
-  verifierPlafondAvenant,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AvenantMarche,
-  ControleCncmp,
-  EntiteJuridique,
-  MarchePublique,
-  RegistreArmp,
-  StatutJuridique,
+  RepositoryAnchor,
+  Iso3166MrtConceptNode,
+  Iso3166MrtCrosswalkEdge,
+  Iso3166MrtReceipt,
+  Iso3166MrtSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

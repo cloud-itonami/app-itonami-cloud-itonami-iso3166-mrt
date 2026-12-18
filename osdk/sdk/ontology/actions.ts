@@ -1,5 +1,3 @@
-export { cloturerProcedureRegistre } from './actions/cloturerProcedureRegistre.js';
-export { emettreControleCncmp } from './actions/emettreControleCncmp.js';
-export { enregistrerNifEntite } from './actions/enregistrerNifEntite.js';
-export { ouvrirProcedureRegistre } from './actions/ouvrirProcedureRegistre.js';
-export { verifierPlafondAvenant } from './actions/verifierPlafondAvenant.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

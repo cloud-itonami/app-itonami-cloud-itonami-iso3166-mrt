@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarchePublique } from './MarchePublique.js';
+import type { Iso3166MrtSchemeEntry } from './Iso3166MrtSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AvenantMarche {
+export namespace Iso3166MrtReceipt {
   export type PropertyKeys =
-    | 'avenantId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dateAvenant'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'justification'
-    | 'marcheId'
-    | 'montantAvenant'
-    | 'sousPlafond'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly marche: $SingleLinkAccessor<MarchePublique>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166MrtSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AvenantId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly avenantId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DateAvenant'
-     */
-    readonly dateAvenant: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace AvenantMarche {
     /**
      *   property status: active
      *
-     *   display name: 'Justification'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly justification: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MarcheId'
+     *   display name: 'ReceiptId'
      */
-    readonly marcheId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MontantAvenant'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly montantAvenant: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SousPlafond'
+     *   display name: 'RootCid'
      */
-    readonly sousPlafond: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace AvenantMarche {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AvenantMarche, AvenantMarche.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MrtReceipt, Iso3166MrtReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AvenantMarche.Props = keyof AvenantMarche.Props,
-  > = $Osdk.Instance<AvenantMarche, OPTIONS, K>;
+    K extends keyof Iso3166MrtReceipt.Props = keyof Iso3166MrtReceipt.Props,
+  > = $Osdk.Instance<Iso3166MrtReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AvenantMarche.Props = keyof AvenantMarche.Props,
+    K extends keyof Iso3166MrtReceipt.Props = keyof Iso3166MrtReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AvenantMarche extends $ObjectTypeDefinition {
+export interface Iso3166MrtReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AvenantMarche';
-  primaryKeyApiName: 'avenantId';
+  apiName: 'Iso3166MrtReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AvenantMarche.ObjectSet;
-    props: AvenantMarche.Props;
-    linksType: AvenantMarche.Links;
-    strictProps: AvenantMarche.StrictProps;
-    requiredProps: 'avenantId';
-    apiName: 'AvenantMarche';
-    description: 'An avenant (contract amendment) under Article 53 of the Code des Marchés Publics, with value-ceiling validation against 20% of the base marché amount.';
-    displayName: 'Contract Amendment';
+    objectSet: Iso3166MrtReceipt.ObjectSet;
+    props: Iso3166MrtReceipt.Props;
+    linksType: Iso3166MrtReceipt.Links;
+    strictProps: Iso3166MrtReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166MrtReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-MRT.';
+    displayName: 'ISO3166-MRT Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,30 @@ export interface AvenantMarche extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      marche: $ObjectMetadata.Link<MarchePublique, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166MrtSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'avenantId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AvenantId'
+       *   display name: 'CanonicalTargetId'
        */
-      avenantId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DateAvenant'
-       */
-      dateAvenant: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface AvenantMarche extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Justification'
+       *   display name: 'OntologyVerificationState'
        */
-      justification: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MarcheId'
+       *   display name: 'ReceiptId'
        */
-      marcheId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MontantAvenant'
+       *   display name: 'RepositoryAnchorId'
        */
-      montantAvenant: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SousPlafond'
+       *   display name: 'RootCid'
        */
-      sousPlafond: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface AvenantMarche extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AvenantMarche';
+    rid: 'ri.Iso3166MrtReceipt';
     status: 'ACTIVE';
-    titleProperty: 'avenantId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AvenantMarche = {
+export const Iso3166MrtReceipt = {
   type: 'object',
-  apiName: 'AvenantMarche',
+  apiName: 'Iso3166MrtReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'avenantId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AvenantMarche',
+    rid: 'ri.Iso3166MrtReceipt',
   },
-} satisfies AvenantMarche & { internalDoNotUseMetadata: { rid: string } } as AvenantMarche;
+} satisfies Iso3166MrtReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166MrtReceipt;
