@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarchePublique } from './MarchePublique.js';
+import type { Iso3166MrtConceptNode } from './Iso3166MrtConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ControleCncmp {
+export namespace Iso3166MrtCrosswalkEdge {
   export type PropertyKeys =
-    | 'controleId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dateControle'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'observations'
-    | 'resultatControle'
-    | 'typeControle'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly marches: MarchePublique.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166MrtConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ControleId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly controleId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +58,9 @@ export namespace ControleCncmp {
     /**
      *   property status: active
      *
-     *   display name: 'DateControle'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dateControle: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace ControleCncmp {
     /**
      *   property status: active
      *
-     *   display name: 'Observations'
+     *   display name: 'MappingRelation'
      */
-    readonly observations: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResultatControle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resultatControle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TypeControle'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly typeControle: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace ControleCncmp {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ControleCncmp, ControleCncmp.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MrtCrosswalkEdge, Iso3166MrtCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ControleCncmp.Props = keyof ControleCncmp.Props,
-  > = $Osdk.Instance<ControleCncmp, OPTIONS, K>;
+    K extends keyof Iso3166MrtCrosswalkEdge.Props = keyof Iso3166MrtCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166MrtCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ControleCncmp.Props = keyof ControleCncmp.Props,
+    K extends keyof Iso3166MrtCrosswalkEdge.Props = keyof Iso3166MrtCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ControleCncmp extends $ObjectTypeDefinition {
+export interface Iso3166MrtCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ControleCncmp';
-  primaryKeyApiName: 'controleId';
+  apiName: 'Iso3166MrtCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ControleCncmp.ObjectSet;
-    props: ControleCncmp.Props;
-    linksType: ControleCncmp.Links;
-    strictProps: ControleCncmp.StrictProps;
-    requiredProps: 'controleId';
-    apiName: 'ControleCncmp';
-    description: "An a priori or a posteriori control record issued by CNCMP (Commission Nationale de Contrôle des Marchés Publics) under the Prime Minister's oversight.";
-    displayName: 'CNCMP Control Record';
+    objectSet: Iso3166MrtCrosswalkEdge.ObjectSet;
+    props: Iso3166MrtCrosswalkEdge.Props;
+    linksType: Iso3166MrtCrosswalkEdge.Links;
+    strictProps: Iso3166MrtCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166MrtCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-MRT concepts to external registries.';
+    displayName: 'ISO3166-MRT Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,30 @@ export interface ControleCncmp extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      marches: $ObjectMetadata.Link<MarchePublique, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166MrtConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'controleId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ControleId'
+       *   display name: 'CanonicalTargetId'
        */
-      controleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +193,9 @@ export interface ControleCncmp extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DateControle'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dateControle: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface ControleCncmp extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Observations'
+       *   display name: 'MappingRelation'
        */
-      observations: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResultatControle'
+       *   display name: 'OntologyVerificationState'
        */
-      resultatControle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TypeControle'
+       *   display name: 'RepositoryAnchorId'
        */
-      typeControle: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface ControleCncmp extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ControleCncmp';
+    rid: 'ri.Iso3166MrtCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'controleId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ControleCncmp = {
+export const Iso3166MrtCrosswalkEdge = {
   type: 'object',
-  apiName: 'ControleCncmp',
+  apiName: 'Iso3166MrtCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'controleId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ControleCncmp',
+    rid: 'ri.Iso3166MrtCrosswalkEdge',
   },
-} satisfies ControleCncmp & { internalDoNotUseMetadata: { rid: string } } as ControleCncmp;
+} satisfies Iso3166MrtCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166MrtCrosswalkEdge;

@@ -1,6 +1,6 @@
-export { AvenantMarche } from './objects/AvenantMarche.js';
-export { ControleCncmp } from './objects/ControleCncmp.js';
-export { EntiteJuridique } from './objects/EntiteJuridique.js';
-export { MarchePublique } from './objects/MarchePublique.js';
-export { RegistreArmp } from './objects/RegistreArmp.js';
-export { StatutJuridique } from './objects/StatutJuridique.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166MrtConceptNode } from './objects/Iso3166MrtConceptNode.js';
+export { Iso3166MrtCrosswalkEdge } from './objects/Iso3166MrtCrosswalkEdge.js';
+export { Iso3166MrtReceipt } from './objects/Iso3166MrtReceipt.js';
+export { Iso3166MrtSchemeEntry } from './objects/Iso3166MrtSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
